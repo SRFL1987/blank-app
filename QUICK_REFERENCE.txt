@@ -1,0 +1,177 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    INCIDENT INVESTIGATION REPORT                             ║
+║                   Tanker Rollover & Manhole Failure                          ║
+║                         QUICK REFERENCE GUIDE                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📁 GENERATED FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Incident_Investigation_Report.pptx  (76 KB) - Main presentation
+✓ 7 placeholder images (.jpg/.png)
+✓ Full speaker notes in Arabic
+✓ 14 professional slides
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SLIDE STRUCTURE (14 slides)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. Title Slide                    → Cover photo, metadata
+ 2. Executive Summary              → Key findings
+ 3. Incident Chronology            → Timeline with diagram
+ 4. Site Photos Overview           → 2×2 image grid
+ 5. Physical Evidence              → Damage details
+ 6. Why Manholes Failed            → Technical analysis
+ 7. Root Causes                    → Primary/secondary/immediate
+ 8. Contributing Factors           → Environmental/operational
+ 9. Environmental Impact           → Soil contamination, actions
+10. CAPA                           → Corrective & preventive actions
+11. HSE Checklist                  → Pre-trip inspection form
+12. Recommendations & Conclusion   → Final recommendations
+13. Appendix                       → Full-size photos
+14. Sign-off                       → Signature area
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 KEY FINDINGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Vehicle:        Scania 113H tanker
+Load:           18,000 L / 22,000 L (≈82% capacity)
+Incident:       Rollover with manhole cover failure
+Spill:          18,000 liters
+Injuries:       None (adjust as needed)
+
+PRIMARY CAUSE:  Liquid sloshing due to partial fill
+SECONDARY:      Structural corrosion + loose fasteners
+IMMEDIATE:      Sudden maneuver/braking
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 CORRECTIVE ACTIONS (CAPA)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IMMEDIATE (0-7 days):
+  • Secure and empty tank
+  • Inspect tires and brakes
+  • Isolate contaminated area
+
+SHORT-TERM (7-30 days):
+  • Replace manhole covers
+  • UT thickness testing
+  • Repair/install baffles
+  • Remove contaminated soil (20-30 cm)
+
+LONG-TERM (30-90 days):
+  • Install manhole guards
+  • Implement maintenance program
+  • Driver training on liquid tankers
+  • Speed limit policy (≤60 km/h for loaded tankers)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 HSE CHECKLIST (Pre-Trip)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ Inspect all manhole covers (secure, no corrosion)
+□ Verify baffles are intact
+□ Record load level vs. tank capacity
+□ Check tire pressure and condition
+□ Test brakes
+□ Driver signature and date
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🖼️  PLACEHOLDER IMAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. cover_photo.jpg         → Incident scene overview
+2. closeup_manhole.jpg     → Manhole damage detail
+3. tank_side.jpg           → Tank structural damage
+4. cabin_view.jpg          → Driver cabin area
+5. leakage_pattern.jpg     → Spill pattern evidence
+6. skid_marks.jpg          → Road evidence
+7. timeline_diagram.png    → Incident chronology
+
+TO REPLACE: Simply overwrite these files with actual photos (same names)
+            and re-run: python generate_presentation.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 DESIGN SPECIFICATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Format:         PowerPoint (.pptx)
+Dimensions:     10" × 7.5" (widescreen)
+Color scheme:   Dark blue (20,40,80) + white/gray
+Typography:     36pt titles, 18pt body
+Compatibility:  PowerPoint 2010+, Google Slides, LibreOffice
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔄 REGENERATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+To regenerate the presentation:
+
+  python generate_presentation.py
+
+This will:
+  ✓ Create/update placeholder images
+  ✓ Generate new .pptx file
+  ✓ Include all speaker notes
+  ✓ Apply professional styling
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 SPEAKER NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+All slides include comprehensive speaker notes in Arabic:
+  • Presentation objectives
+  • Key points to emphasize
+  • Evidence connections
+  • Practical examples
+  • Implementation timelines
+  • Approval requests
+
+View notes in PowerPoint: View → Notes Page
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ QUALITY ASSURANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ All 14 slides generated
+✓ Speaker notes on every slide
+✓ Image placeholders integrated
+✓ Professional styling applied
+✓ Consistent formatting
+✓ Bullet points formatted
+✓ Image grids functional
+✓ Appendix with references
+✓ Sign-off with signature area
+✓ Metadata on title slide
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Review the presentation: Incident_Investigation_Report.pptx
+2. Replace placeholder images with actual incident photos
+3. Update [تاريخ] and [الموقع] in subtitle
+4. Update [اسم المحقق] in sign-off slide
+5. Review speaker notes for accuracy
+6. Present to safety management
+7. Obtain signatures and approvals
+8. Implement CAPA timeline
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Generated: December 7, 2025
+Script: generate_presentation.py
+Version: 1.0
+
+╚══════════════════════════════════════════════════════════════════════════════╝
