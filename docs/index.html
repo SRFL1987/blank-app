@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منبه الحركة</title>
+<meta name="description" content="منبه مايسكتش غير لما تتحرك: هز الموبايل أو امشي.">
+<meta name="theme-color" content="#ffc928">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:#ffc928;--night:#1b1530;--red:#c81e42;
+  --bg:light-dark(#ffc928,#1b1530);--ink:light-dark(#1b1530,#fff3cf);--card:light-dark(#fff,#2b2348);
+  --btn:light-dark(#1b1530,#ffc928);--btn-ink:light-dark(#fff,#1b1530);--soft:light-dark(#ece8f4,#40366a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+h1,h2,.big{font-family:Lalezar,Cairo,Tahoma,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 18px;cursor:pointer;background:var(--soft);font-weight:700}
+button.main{background:var(--btn);color:var(--btn-ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+main{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:28px}
+#next{padding:34px 0 26px}
+#next .big{font-size:clamp(60px,20vw,104px)}
+#next p{margin:0;font-size:17px;font-weight:600}
+#sleep{width:100%;font-size:19px;min-height:60px}
+.hint{font-size:14px;margin:10px 0 24px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border-radius:20px;display:flex;align-items:center;gap:10px;padding:8px 10px}
+li .open{flex:1;background:none;text-align:start;padding:8px}
+li .open b{display:block;font:400 34px/1.1 Lalezar,Cairo,sans-serif}
+li .open span{display:block;font-size:14px;font-weight:400;overflow-wrap:anywhere}
+li.off .open{opacity:.6}
+.sw{flex:none;width:60px;height:48px;min-height:0;padding:8px 0;background:none}
+.sw i{display:block;height:32px;border-radius:16px;background:#8b84a0;padding:4px}
+.sw i::after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff}
+.sw[aria-checked=true] i{background:var(--red)}
+.sw[aria-checked=true] i::after{margin-inline-start:28px}
+.msg{background:var(--red);color:#fff;border-radius:14px;padding:10px 16px;margin:14px 0 0;font-weight:600}
+dialog{border:0;border-radius:26px;background:var(--card);color:var(--ink);width:min(480px,calc(100% - 24px));padding:22px;max-height:94dvh}
+dialog::backdrop{background:#1b1530bb}
+form{display:grid;gap:16px}
+label,legend{font-weight:700;font-size:15px}
+input,select{display:block;width:100%;min-height:48px;border:2px solid var(--soft);border-radius:12px;background:transparent;padding:6px 12px;font-weight:400}
+select{background:var(--card)}
+input[type=time]{font-size:30px;text-align:center;font-weight:700}
+fieldset{border:0;margin:0;padding:0}
+.chips{gap:6px}#fDays{gap:4px}#fDays label{font-size:13px}#fDays span{font-weight:600;letter-spacing:-.2px}
+.chips{display:flex;margin-top:6px}
+.chips label{flex:1 1 auto;position:relative;font-size:14px}
+.chips input{position:absolute;inset:0;opacity:0;height:100%;min-height:0;cursor:pointer}
+.chips span{padding:0 4px;display:grid;place-items:center;min-height:46px;border-radius:12px;background:var(--soft)}
+.chips :checked+span{background:var(--btn);color:var(--btn-ink)}
+.chips :focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.del{background:none;color:light-dark(var(--red),#ff8fa5)}
+/* الشاشات الكاملة */
+.full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+#night{background:#000;color:#8f7a4a;gap:8px}
+#night .big{font-size:clamp(76px,25vw,190px)}
+#night p{margin:0;max-width:34ch}
+#night button{background:#1c1826;color:#b9a878;margin-top:36px}
+#ring{background:var(--night);color:#fff;justify-content:space-between;touch-action:none;user-select:none;-webkit-user-select:none}
+#ring>*{position:relative}
+#disc{position:absolute!important;width:150vmax;height:150vmax;left:50%;right:auto;transform:translate(-50%,calc(100dvh - var(--p,0)*1dvh));top:0;border-radius:50%;background:var(--red);transition:transform .35s}
+#ring h2{font-size:clamp(30px,9vw,46px)}
+#ring time{font-size:20px;font-weight:700}
+#count{font-size:clamp(120px,42vw,230px)}
+#ring p{margin:0;font-weight:600}
+#hold{background:#0008;color:#fff;font-size:14px;touch-action:none;-webkit-touch-callout:none}
+@media(prefers-reduced-motion:reduce){#disc{transition:none}}
+</style>
+</head>
+<body>
+<main id="home">
+  <header><h1>منبه الحركة</h1><button id="add">+ منبه جديد</button></header>
+  <div id="msg" class="msg" role="status" hidden></div>
+  <section id="next"><p id="nextLabel"></p><div class="big" id="nextTime"></div><p id="nextIn"></p></section>
+  <button id="sleep" class="main">ابدأ وضع النوم</button>
+  <p class="hint">المنبه بيرن طول ما وضع النوم شغال والصفحة مفتوحة. حط الموبايل على الشاحن، علّي الصوت، وماتقفلش الشاشة.</p>
+  <ul id="list"></ul>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form id="form">
+    <h2 id="dlgT">منبه جديد</h2>
+    <label>الوقت<input type="time" id="fTime" required></label>
+    <fieldset><legend>التكرار (سيبها فاضية لمرة واحدة)</legend><div class="chips" id="fDays"></div></fieldset>
+    <fieldset><legend>يسكت لما</legend><div class="chips">
+      <label><input type="radio" name="mode" value="shake" checked><span>تهز الموبايل</span></label>
+      <label><input type="radio" name="mode" value="walk"><span>تمشي خطوات</span></label></div></fieldset>
+    <div class="row">
+      <label><span id="goalT">عدد الهزات</span><input type="number" id="fGoal" min="5" max="200" inputmode="numeric" required></label>
+      <label>النغمة<select id="fTone"><option value="beep">جرس رقمي</option><option value="siren">سارينة</option><option value="rise">نغمة صاعدة</option></select></label>
+    </div>
+    <label>الاسم<input id="fName" maxlength="40" placeholder="مثلاً: الشغل"></label>
+    <div class="row"><button class="main">حفظ</button><button type="button" id="try">جرّبه دلوقتي</button></div>
+    <div class="row"><button type="button" id="cancel">إلغاء</button><button type="button" id="del" class="del">حذف</button></div>
+  </form>
+</dialog>
+
+<section id="night" class="full" hidden>
+  <div class="big" id="nightClock"></div><p id="nightNext"></p><p id="nightWarn"></p>
+  <button id="wake">خروج من وضع النوم</button>
+</section>
+
+<section id="ring" class="full" hidden>
+  <div id="disc"></div>
+  <div><time id="ringTime"></time><h2 id="ringName"></h2></div>
+  <div><div class="big" id="count" aria-live="polite"></div><p id="todo"></p><p id="ringMsg"></p></div>
+  <button id="hold">مش قادر تتحرك؟ دوس مطولاً 20 ثانية</button>
+</section>
+
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const DAYS = ['أحد','اتنين','تلات','أربع','خميس','جمعة','سبت'], WEEK = [6,0,1,2,3,4,5];
+const KEY = 'motion-alarm-v1', LATE = 30 * 60e3, HOLD = 20e3;
+
+/* ---------- كشف الحركة ----------
+   feed(قوة التسارع بالجاذبية m/s², الوقت ms) بترجع عدد الحركات الجديدة. */
+function createDetector(mode) {
+  let g = null, smooth = 0, last = -1e9, high = false, streak = 0, prev = null, side = 0;
+  return function feed(mag, t) {
+    if (g === null) { g = mag; prev = t; return 0; }
+    const dt = Math.min(200, Math.max(1, t - prev)); prev = t;
+    g += (mag - g) * (1 - Math.exp(-dt / 1000));          // خط الأساس (الجاذبية)
+    const d = mag - g;
+    if (mode === 'shake') {
+      const a = Math.abs(d);
+      if (a < 4 || Math.sign(d) !== side) high = false;    // هدي أو عكس الاتجاه
+      if (!high && a > 8 && t - last > 220) { high = true; last = t; side = Math.sign(d); return 1; }
+      return 0;
+    }
+    smooth += (d - smooth) * (1 - Math.exp(-dt / 60));
+    if (Math.abs(d) > 14) { streak = 0; high = true; last = t; return 0; }  // هز عنيف مش مشي
+    if (high) { if (smooth < 0.2) high = false; return 0; }
+    if (smooth < 0.9) return 0;
+    high = true;
+    const gap = t - last; last = t;
+    if (gap < 280) { streak = 0; return 0; }
+    streak = gap > 1800 ? 1 : streak + 1;
+    return streak < 4 ? 0 : streak === 4 ? 4 : 1;         // لازم 4 خطوات منتظمة الأول
+  };
+}
+
+/* ---------- المواعيد ---------- */
+function nextTime(time, days, from) {
+  const [h, m] = time.split(':').map(Number), d = new Date(from);
+  for (let i = 0; i < 9; i++) {
+    const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i, h, m);
+    if (t > d && (!days.length || days.includes(t.getDay()))) return t.getTime();
+  }
+}
+window.MotionAlarm = { createDetector, nextTime };
+
+const fmt = t => new Date(t).toLocaleTimeString('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit', hour12: true });
+const pad = time => { const [h, m] = time.split(':'); return fmt(new Date(2000, 0, 1, h, m)); };
+const todo = a => a.mode === 'walk' ? `امشي ${a.goal} خطوة` : `هز الموبايل ${a.goal} هزة`;
+const dayText = a => !a.days.length ? 'مرة واحدة' : a.days.length === 7 ? 'كل يوم' : WEEK.filter(d => a.days.includes(d)).map(d => DAYS[d]).join('، ');
+function inText(ms) {
+  const m = Math.max(1, Math.ceil(ms / 60e3)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+  return 'فاضل ' + [d && `${d} يوم`, h && `${h} ساعة`, m % 60 && `${m % 60} دقيقة`].filter(Boolean).join(' و ');
+}
+
+let alarms = [], ringing = null, armed = false, lock = null, editing = null;
+try { alarms = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(alarms)); }
+  catch { say('المتصفح مانع الحفظ، المنبهات هتضيع لو قفلت الصفحة.'); }
+}
+function say(text) { $('msg').textContent = text; $('msg').hidden = !text; }
+const upcoming = () => alarms.filter(a => a.on).sort((a, b) => a.next - b.next)[0];
+
+function render() {
+  const n = upcoming();
+  $('nextLabel').textContent = n ? (n.name || 'المنبه الجاي') : 'مفيش منبه شغال';
+  $('nextTime').textContent = n ? fmt(n.next) : '--:--';
+  $('sleep').disabled = !n; $('sleep').style.opacity = n ? 1 : .5;
+  $('list').replaceChildren(...[...alarms].sort((a, b) => a.time.localeCompare(b.time)).map(a => {
+    const li = document.createElement('li'); li.className = a.on ? '' : 'off';
+    const open = document.createElement('button'); open.className = 'open';
+    const b = document.createElement('b'); b.textContent = pad(a.time);
+    const s = document.createElement('span'); s.textContent = [a.name, dayText(a), todo(a)].filter(Boolean).join(' · ');
+    open.append(b, s); open.onclick = () => edit(a);
+    const sw = document.createElement('button'); sw.className = 'sw'; sw.append(document.createElement('i'));
+    sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', a.on);
+    sw.setAttribute('aria-label', 'تشغيل منبه ' + pad(a.time));
+    sw.onclick = () => { a.on = !a.on; if (a.on) a.next = nextTime(a.time, a.days, Date.now()); save(); render(); };
+    li.append(open, sw); return li;
+  }));
+  clock();
+}
+function clock() {
+  const n = upcoming(), now = Date.now();
+  $('nextIn').textContent = n ? inText(n.next - now) : 'ضيف منبه أو شغّل واحد من القايمة';
+  $('nightClock').textContent = fmt(now);
+  $('nightNext').textContent = n ? `المنبه ${fmt(n.next)}، ${inText(n.next - now)}` : 'مفيش منبه شغال';
+}
+
+/* ---------- إضافة وتعديل ---------- */
+$('fDays').innerHTML = WEEK.map(d => `<label><input type="checkbox" value="${d}"><span>${DAYS[d]}</span></label>`).join('');
+const dayBoxes = [...$('fDays').querySelectorAll('input')], modes = [...document.getElementsByName('mode')];
+const goalLabel = () => $('goalT').textContent = modes[1].checked ? 'عدد الخطوات' : 'عدد الهزات';
+modes.forEach(r => r.onchange = goalLabel);
+function edit(a) {
+  editing = a || null;
+  const v = a || { time: '07:00', days: [], mode: 'shake', goal: 30, tone: 'beep', name: '' };
+  $('dlgT').textContent = a ? 'تعديل المنبه' : 'منبه جديد';
+  $('fTime').value = v.time; $('fGoal').value = v.goal; $('fTone').value = v.tone; $('fName').value = v.name;
+  dayBoxes.forEach(b => b.checked = v.days.includes(+b.value));
+  modes.forEach(r => r.checked = r.value === v.mode); goalLabel();
+  $('del').hidden = !a; $('dlg').showModal();
+}
+const readForm = () => ({ time: $('fTime').value, days: dayBoxes.filter(b => b.checked).map(b => +b.value),
+  mode: modes[1].checked ? 'walk' : 'shake', goal: +$('fGoal').value, tone: $('fTone').value, name: $('fName').value.trim() });
+$('add').onclick = () => edit();
+$('cancel').onclick = () => $('dlg').close();
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const v = readForm(); Object.assign(v, { on: true, next: nextTime(v.time, v.days, Date.now()) });
+  if (editing) Object.assign(editing, v); else alarms.push(v);
+  $('dlg').close(); say(''); save(); render();
+};
+$('del').onclick = () => { alarms = alarms.filter(a => a !== editing); $('dlg').close(); save(); render(); };
+$('try').onclick = async () => {
+  if (!$('form').reportValidity()) return;
+  const v = readForm(); $('dlg').close(); await unlock(); ring(v, Date.now());
+};
+
+/* ---------- الصوت والأذونات ---------- */
+let ctx = null, out = null, toneTimer = 0, motionSeen = 0;
+function audio() {
+  if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}  // iOS: يرن حتى مع زرار الصامت
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    out = ctx.createGain(); out.connect(ctx.destination);
+  }
+  return ctx.resume().catch(() => {});
+}
+// لازم تتنده من ضغطة زرار: iOS بيطلب إذن الحساس والصوت بلمسة.
+async function unlock() {
+  const sound = audio();
+  const M = window.DeviceMotionEvent;
+  const perm = M && M.requestPermission ? M.requestPermission().catch(() => 'denied') : Promise.resolve('granted');
+  const ok = await perm;
+  await Promise.race([sound, new Promise(r => setTimeout(r, 1000))]);
+  return ok === 'granted';
+}
+async function keepAwake() {
+  try { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); return true; } catch { return false; }
+}
+const NOTES = { beep: [[988,0],[988,.18],[988,.36],[1319,.54]], siren: [[620,0],[930,.25],[620,.5],[930,.75]], rise: [[523,0],[659,.2],[784,.4],[1047,.6]] };
+function chime() {
+  if (!ringing || !ctx) return;
+  const secs = (Date.now() - ringing.start) / 1000;
+  const moving = Date.now() - ringing.moved < 1500;       // الصوت بيهدى وانت بتتحرك
+  out.gain.setTargetAtTime(Math.min(1, .25 + secs / 25) * (moving ? .3 : 1), ctx.currentTime, .1);
+  if (ctx.state === 'running') for (const [f, at] of NOTES[ringing.a.tone]) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at + .02;
+    o.type = 'square'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .01); g.gain.setTargetAtTime(0, t + .12, .03);
+    o.connect(g).connect(out); o.start(t); o.stop(t + .3);
+  }
+  if (navigator.vibrate) navigator.vibrate([350, 150, 350]);
+}
+
+/* ---------- الرنين ---------- */
+function ring(a, at) {
+  ringing = { a, done: 0, start: Date.now(), moved: 0, feed: createDetector(a.mode), hold: 0 };
+  motionSeen = 0;
+  $('ringTime').textContent = fmt(at); $('ringName').textContent = a.name || 'اصحى!';
+  $('todo').textContent = a.mode === 'walk' ? 'خطوة فاضلة، قوم امشي والموبايل في إيدك' : 'هزة فاضلة، هز الموبايل جامد';
+  if ($('dlg').open) $('dlg').close();
+  $('ring').hidden = false; audio(); keepAwake();
+  progress(0); chime(); toneTimer = setInterval(chime, 1100);
+}
+function progress(n) {
+  const r = ringing; r.done = Math.max(0, r.done + n);
+  if (n > 0) r.moved = Date.now();
+  if (r.done >= r.a.goal) return stop();
+  $('count').textContent = Math.ceil(r.a.goal - r.done);
+  $('disc').style.setProperty('--p', r.done / r.a.goal * 100);
+}
+function stop() {
+  clearInterval(toneTimer); ringing = null; $('ring').hidden = true;
+  if (out) { out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(0, ctx.currentTime); }
+  if (navigator.vibrate) navigator.vibrate(0);
+  say('صباح الخير! المنبه سكت.');
+  if (!armed || !upcoming()) exitNight();
+  render();
+}
+addEventListener('devicemotion', e => {
+  const v = e.accelerationIncludingGravity;
+  if (!v || v.x === null) return;
+  motionSeen = Date.now();
+  if (!ringing) return;
+  const n = ringing.feed(Math.hypot(v.x, v.y, v.z), performance.now());
+  if (n) progress(n);
+});
+const holdOn = e => { if (ringing && !ringing.hold && (e.type !== 'keydown' || e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); ringing.hold = Date.now(); } };
+const holdOff = () => { if (ringing) ringing.hold = 0; };
+$('hold').addEventListener('pointerdown', holdOn); $('hold').addEventListener('keydown', holdOn);
+for (const t of ['pointerup', 'pointercancel', 'keyup', 'blur']) $('hold').addEventListener(t, holdOff);
+$('hold').addEventListener('contextmenu', e => e.preventDefault());
+// لو الصفحة اتعادت والمتصفح كتم الصوت أو الحساس، أي لمسة ترجعهم
+$('ring').addEventListener('click', () => { if (ringing && (ctx.state !== 'running' || !motionSeen)) unlock(); });
+
+/* ---------- وضع النوم ---------- */
+$('sleep').onclick = async () => {
+  armed = true; say(''); $('night').hidden = false;
+  const awake = keepAwake(), motion = await unlock(), stay = await awake;
+  const w = [];
+  if (!motion) w.push('إذن الحركة مرفوض، اسمح بيه من إعدادات المتصفح.');
+  if (!stay) w.push('المتصفح مش قادر يمنع قفل الشاشة، اقفل القفل التلقائي من إعدادات الموبايل.');
+  if (ctx.state !== 'running') w.push('الصوت مش شغال، اخرج وادخل وضع النوم تاني.');
+  $('nightWarn').textContent = w.join(' ');
+};
+function exitNight() {
+  armed = false; $('night').hidden = true;
+  if (lock) { lock.release().catch(() => {}); lock = null; }
+}
+$('wake').onclick = exitNight;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  if (armed || ringing) { keepAwake(); if (ctx) ctx.resume().catch(() => {}); }
+  tick();
+});
+
+function tick() {
+  const now = Date.now(); let changed = false, missed = null;
+  for (const a of alarms) if (a.on && a.next <= now) {
+    const at = a.next; changed = true;
+    if (a.days.length) a.next = nextTime(a.time, a.days, now); else a.on = false;
+    if (now - at > LATE) missed = at; else if (!ringing) ring({ ...a }, at);
+  }
+  if (changed) { save(); render(); }
+  if (missed) say(`فاتك منبه ${fmt(missed)} لأن الصفحة كانت مقفولة.`);
+  const r = ringing;
+  if (r) {
+    if (r.done && now - r.moved > 6000) progress(-1);      // وقفت؟ العداد بيرجع
+    if (r.hold && now - r.hold >= HOLD) return stop();
+    $('hold').textContent = r.hold ? `كمّل ${Math.ceil((HOLD - now + r.hold) / 1000)} ثانية` : 'مش قادر تتحرك؟ دوس مطولاً 20 ثانية';
+    $('ringMsg').textContent = ctx.state !== 'running' ? 'المس الشاشة عشان الصوت يشتغل'
+      : !motionSeen && now - r.start > 3000 ? 'مفيش حساس حركة واصل. المس الشاشة للسماح بيه، أو استخدم الزرار اللي تحت.' : '';
+  }
+  clock();
+}
+render(); tick(); setInterval(tick, 500);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

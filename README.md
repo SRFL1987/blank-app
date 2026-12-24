@@ -1,19 +1,22 @@
-# 🎈 Blank app template
+# ⏰ منبه الحركة
 
-A simple Streamlit app template for you to modify!
+منبه مايسكتش غير لما تتحرك: تهز الموبايل أو تمشي عدد خطوات تحدده.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+- منبهات متعددة، مرة واحدة أو بتتكرر في أيام معينة
+- الصوت بيعلى تدريجياً، وبيهدى وانت بتتحرك، ولو وقفت العداد بيرجع
+- زرار طوارئ (ضغط مطول 20 ثانية) لو مش قادر تتحرك أو الحساس عطلان
 
-### How to run it on your own machine
+## التشغيل على الموبايل
 
-1. Install the requirements
+حساس الحركة محتاج رابط **HTTPS**.
 
-   ```
-   $ pip install -r requirements.txt
-   ```
+- **GitHub Pages (الأفضل):** Settings ← Pages ← Deploy from a branch، واختار الفرع ومجلد `/docs`. افتح الرابط على الموبايل وضيفه للشاشة الرئيسية.
+- **Streamlit:** `pip install -r requirements.txt && streamlit run streamlit_app.py`، أو انشره على Streamlit Community Cloud.
 
-2. Run the app
+قبل النوم: دوس «ابدأ وضع النوم»، وافق على إذن الحركة، علّي الصوت، وسيب الموبايل على الشاحن.
 
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+> **مهم:** ده تطبيق ويب، فالمنبه مش هيرن لو الصفحة اتقفلت أو الشاشة اتقفلت. جرّبه كذا مرة قبل ما تعتمد عليه في ميعاد مهم.
+
+## الاختبارات
+
+`node tests/app.test.js` (محتاج Playwright)
